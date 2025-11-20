@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر الأناقة - ملابس وإكسسوارات</title>
+    
+    <!-- Bootstrap RTL CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.rtl.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-crown"></i> Fashion Hub
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="shop.html">المتجر</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">من نحن</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">تواصل معنا</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <div class="position-relative me-3">
+                        <a href="cart.html" class="nav-link">
+                            <i class="fas fa-shopping-cart fa-lg"></i>
+                            <span class="cart-badge" id="cartCount">0</span>
+                        </a>
+                    </div>
+                    <button class="user-btn" onclick="window.location.href='login.html'">
+                        <i class="fas fa-user"></i> تسجيل الدخول
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 hero-content">
+                    <h1>أناقتك تبدأ من هنا</h1>
+                    <p>اكتشف أحدث صيحات الموضة في ملابس الرجال والنساء والأطفال والإكسسوارات</p>
+                    <button class="btn btn-shop" onclick="window.location.href='shop.html'">
+                        تسوق الآن <i class="fas fa-arrow-left ms-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">تسوق حسب الفئة</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="category-card" onclick="filterCategory('men')">
+                        <img src="https://via.placeholder.com/400x300/3498db/ffffff?text=ملابس+رجالي" alt="ملابس رجالي">
+                        <div class="category-content">
+                            <h3>ملابس رجالي</h3>
+                            <p>أزياء عصرية للرجال</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="category-card" onclick="filterCategory('women')">
+                        <img src="https://via.placeholder.com/400x300/e74c3c/ffffff?text=ملابس+حريمي" alt="ملابس نسائي">
+                        <div class="category-content">
+                            <h3>ملابس حريمي</h3>
+                            <p>أحدث صيحات الموضة النسائية</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="category-card" onclick="filterCategory('kids')">
+                        <img src="https://via.placeholder.com/400x300/9b59b6/ffffff?text=ملابس+أطفال" alt="ملابس أطفال">
+                        <div class="category-content">
+                            <h3>ملابس أطفال</h3>
+                            <p>ملابس مريحة وجميلة للأطفال</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="category-card" onclick="filterCategory('accessories')">
+                        <img src="https://via.placeholder.com/400x300/f39c12/ffffff?text=إكسسوارات" alt="إكسسوارات">
+                        <div class="category-content">
+                            <h3>إكسسوارات</h3>
+                            <p>أكمل إطلالتك بلمسة مميزة</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="products">
+        <div class="container">
+            <h2 class="section-title">المنتجات المميزة</h2>
+            <div class="row g-4" id="productsContainer">
+                <!-- Products will be loaded here by JavaScript -->
+            </div>
+            <div class="text-center mt-5">
+                <button class="btn btn-shop" onclick="window.location.href='shop.html'">
+                    عرض جميع المنتجات <i class="fas fa-arrow-left ms-2"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h4 class="footer-title">متجر الأناقة</h4>
+                    <p>وجهتك المثالية لأحدث صيحات الموضة والأزياء العصرية للرجال والنساء والأطفال</p>
+                    <div class="social-icons mt-3">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h4 class="footer-title">روابط سريعة</h4>
+                    <a href="about.html" class="footer-link">من نحن</a>
+                    <a href="shop.html" class="footer-link">المتجر</a>
+                    <a href="#" class="footer-link">سياسة الخصوصية</a>
+                    <a href="#" class="footer-link">الشروط والأحكام</a>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h4 class="footer-title">تواصل معنا</h4>
+                    <p><i class="fas fa-phone ms-2"></i> +20 123 456 7890</p>
+                    <p><i class="fas fa-envelope ms-2"></i> info@elegance.com</p>
+                    <p><i class="fas fa-map-marker-alt ms-2"></i> القاهرة، مصر</p>
+                </div>
+            </div>
+            <hr style="border-color: rgba(255,255,255,0.1);">
+            <div class="text-center py-3">
+                <p class="mb-0">&copy; 2025جميع الحقوق محفوظة.Fashion Store</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="main.js"></script>
+</body>
+</html>
